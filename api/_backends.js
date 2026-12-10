@@ -9,7 +9,7 @@ export const BACKENDS = [
   { id: "tokenharbor", name: "Token Harbor — DeepSeek V4.1 Flash (Free)", base: "https://tokenharbor.ai/v1", model: "deepseek-v4.1-flash:free", key: "TOKENHARBOR_API_KEY", modelEnv: "TOKENHARBOR_MODEL", probe: "key" },
   { id: "openrouter", name: "OpenRouter — ERNIE 5.5 Flash (Free)", base: "https://openrouter.ai/api/v1", model: "baidu/ernie-5.5-flash-preview:free", key: "OPENROUTER_API_KEY", modelEnv: "OPENROUTER_MODEL" },
   { id: "packet", name: "Packet — DeepSeek V4.1 Flash NVFP4 (Free till 15 Dec)", base: "https://api.packet.ai/v1", model: "nvidia-deepseek-v4-1-flash-nvfp4", key: "PACKET_API_KEY", modelEnv: "PACKET_MODEL" },
-  { id: "kaggle", name: "Kaggle GPU — Qwen3.8-27B (T4)", urlEnv: "KAGGLE_URL", model: "hf.co/Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF:Qwen3.8-27B-ABLITERATED-Q3_K_M.gguf", modelEnv: "KAGGLE_MODEL", noKey: true },
+  { id: "kaggle", name: "Kaggle GPU — Qwen4-35B-A3B (T4)", urlEnv: "KAGGLE_URL", model: "hf.co/satellitedown/Qwen4-35B-A3B-Abliterated-GGUF:Qwen4-35B-A3B-Abliterated-IQ4_XS.gguf", modelEnv: "KAGGLE_MODEL", noKey: true },
   { id: "colab", name: "Colab GPU — Qwen3.8-27B (T4)", urlEnv: "COLAB_URL", model: "hf.co/Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF:Qwen3.8-27B-ABLITERATED-Q3_K_M.gguf", modelEnv: "COLAB_MODEL", noKey: true },
 ];
 
