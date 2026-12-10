@@ -36,16 +36,20 @@ export default async function handler(req) {
   const model = (typeof body.model === "string" && body.model.trim() && body.model.length < 200 ? body.model.trim() : null) || env[cfg.modelEnv] || cfg.model;
   const headers = { "Content-Type": "application/json" };
   if (key) headers["Authorization"] = "Bearer " + key;
+  const payload = {
+    model: model,
+    messages: body.messages || [],
+    temperature: 0.7,
+    max_tokens: 800,
+    stream: true,
+  };
+  // Ollama (kaggle/colab tunnels) unloads the model after 5 min idle by default;
+  // a cold 29GB load takes ~50s and the tunnel cuts the reply first. Keep it loaded 24h.
+  if (cfg.urlEnv) payload.keep_alive = "24h";
   const upstream = await fetch(backendApiBase(cfg, env) + "/chat/completions", {
     method: "POST",
     headers: headers,
-    body: JSON.stringify({
-      model: model,
-      messages: body.messages || [],
-      temperature: 0.7,
-      max_tokens: 800,
-      stream: true,
-    }),
+    body: JSON.stringify(payload),
   });
   if (!upstream.ok) {
     const text = await upstream.text();
