@@ -33,9 +33,10 @@ button:disabled{opacity:.5;cursor:wait}
 <option value="tokenharbor">Token Harbor — DeepSeek V4.1 Flash (Free)</option>
 <option value="openrouter">OpenRouter — ERNIE 5.5 Flash (Free)</option>
 <option value="packet">Packet — DeepSeek V4.1 Flash NVFP4 (Free till 15 Dec)</option>
-<option value="kaggle">Kaggle GPU — Qwen3.8-27B (T4)</option>
+<option value="kaggle">Kaggle GPU — Qwen4-35B-A3B (T4)</option>
 <option value="colab">Colab GPU — Qwen3.8-27B (T4)</option>
 </select>
+<label for="model" style="align-self:center">الموديل:</label>
 <select id="model"></select>
 <button id="refresh">تحديث الحالة</button>
 </div>
@@ -50,6 +51,11 @@ button:disabled{opacity:.5;cursor:wait}
 var history = [];
 var order = ["groq", "gemini", "nvidia", "tokenharbor", "openrouter", "packet", "kaggle", "colab"];
 var statusData = {};
+function shortName(m){
+  if (m.indexOf("Qwen4-35B") >= 0) return "Qwen4-35B-A3B Abliterated (IQ4_XS)";
+  var s = m.split("/").pop().split(":").pop().replace(/\.gguf$/i, "");
+  return s || m;
+}
 function buildModels(){
   var id = el("backend").value;
   var sel = el("model");
@@ -58,11 +64,11 @@ function buildModels(){
   sel.innerHTML = "";
   list.forEach(function(m){
     var o = document.createElement("option");
-    o.value = m; o.textContent = m;
+    o.value = m; o.textContent = shortName(m);
     sel.appendChild(o);
   });
   if (prev && list.indexOf(prev) >= 0) sel.value = prev;
-  sel.disabled = list.length <= 1;
+  sel.disabled = list.length === 0;
 }
 function el(id){ return document.getElementById(id); }
 function addMsg(role, text){
