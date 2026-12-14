@@ -85,13 +85,18 @@ async function refresh(){
     var s = await r.json();
     statusData = s;
     buildModels();
-    var html = "";
+    var box = el("status");
+    box.textContent = "";
+    var any = false;
     order.forEach(function(id){
       var b = s[id];
       if (!b) return;
-      html += (b.ok ? "🟢 " : "🔴 ") + b.name + (b.ok ? "" : " — " + (b.reason || "")) + "<br>";
+      any = true;
+      var line = document.createElement("div");
+      line.textContent = (b.ok ? "🟢 " : "🔴 ") + b.name + (b.ok ? "" : " — " + (b.reason || ""));
+      box.appendChild(line);
     });
-    el("status").innerHTML = html || "لا توجد باك-إندز";
+    if (!any) box.textContent = "لا توجد باك-إندز";
   } catch (e) { el("status").textContent = "تعذر فحص الحالة"; }
 }
 async function tryBackend(id, msgs, bubble){
@@ -134,11 +139,20 @@ async function send(){
   addMsg("user", text);
   var bubble = addMsg("assistant", "⏳ جارٍ التفكير…");
   var first = el("backend").value;
-  var tries = [first].concat(order.filter(function(x){ return x !== first; }));
+  // Cap fallbacks (first + up to 3 alternatives, healthy ones first) so a
+  // prompt is not sprayed at every provider when things are down.
+  var alts = order.filter(function(x){ return x !== first; });
+  alts.sort(function(a, b){
+    var ao = statusData[a] && statusData[a].ok ? 0 : 1;
+    var bo = statusData[b] && statusData[b].ok ? 0 : 1;
+    return ao - bo;
+  });
+  var tries = [first].concat(alts.slice(0, 3));
+  var sentHistory = history.slice(-20);
   var ok = false;
   for (var i = 0; i < tries.length; i++) {
     try {
-      var out = await tryBackend(tries[i], history, bubble);
+      var out = await tryBackend(tries[i], sentHistory, bubble);
       if (out) {
         history.push({ role: "assistant", content: out });
         if (tries[i] !== first) {
