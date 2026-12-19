@@ -11,7 +11,7 @@ export const BACKENDS = [
   { id: "cloudflare", name: "Cloudflare AI — Qwen3-30B-A3B (Free)", base: "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1", model: "@cf/qwen/qwen3-30b-a3b-fp8", key: "CLOUDFLARE_API_TOKEN", modelEnv: "CLOUDFLARE_MODEL", probe: "key" },
   { id: "cloudflare27", name: "Cloudflare AI — Qwen3.8-27B (Free)", base: "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1", model: "@cf/qwen/qwen3.8-27b", key: "CLOUDFLARE_API_TOKEN", modelEnv: "CLOUDFLARE_MODEL_27B", probe: "key" },
   { id: "openrouter", name: "OpenRouter — ERNIE 5.5 Flash (Free)", base: "https://openrouter.ai/api/v1", model: "baidu/ernie-5.5-flash-preview:free", key: "OPENROUTER_API_KEY", modelEnv: "OPENROUTER_MODEL" },
-  { id: "packet", name: "Packet — DeepSeek V4.1 Flash NVFP4 (Free till 15 Dec)", base: "https://api.packet.ai/v1", model: "nvidia-deepseek-v4-1-flash-nvfp4", key: "PACKET_API_KEY", modelEnv: "PACKET_MODEL" },
+  // Packet removed 2026-12-19: free period ended 16 Dec, now paid per-token.
   { id: "kaggle", name: "Kaggle GPU — Qwen4-35B-A3B (T4)", urlEnv: "KAGGLE_URL", model: "hf.co/satellitedown/Qwen4-35B-A3B-Abliterated-GGUF:Qwen4-35B-A3B-Abliterated-IQ4_XS.gguf", modelEnv: "KAGGLE_MODEL", noKey: true },
   { id: "colab", name: "Colab GPU — Qwen3.8-27B (T4)", urlEnv: "COLAB_URL", model: "hf.co/Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF:Qwen3.8-27B-ABLITERATED-Q3_K_M.gguf", modelEnv: "COLAB_MODEL", noKey: true },
 ];
