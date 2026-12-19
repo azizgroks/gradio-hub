@@ -32,7 +32,6 @@ button:disabled{opacity:.5;cursor:wait}
 <option value="nvidia">Nvidia NIM — Nemotron 3.5 Bolt</option>
 <option value="tokenharbor">Token Harbor — DeepSeek V4.1 Flash (Free)</option>
 <option value="openrouter">OpenRouter — ERNIE 5.5 Flash (Free)</option>
-<option value="packet">Packet — DeepSeek V4.1 Flash NVFP4 (Free till 15 Dec)</option>
 <option value="kaggle">Kaggle GPU — Qwen4-35B-A3B (T4)</option>
 <option value="colab">Colab GPU — Qwen3.8-27B (T4)</option>
 </select>
@@ -49,7 +48,7 @@ button:disabled{opacity:.5;cursor:wait}
 </div>
 <script>
 var history = [];
-var order = ["groq", "gemini", "nvidia", "tokenharbor", "openrouter", "packet", "kaggle", "colab"];
+var order = ["groq", "gemini", "nvidia", "tokenharbor", "openrouter", "kaggle", "colab"];
 var statusData = {};
 function shortName(m){
   if (m.indexOf("Qwen4-35B") >= 0) return "Qwen4-35B-A3B Abliterated (IQ4_XS)";
